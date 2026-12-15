@@ -28,6 +28,9 @@
       # from VS Code, `subl` from Sublime Text. Both self-update.
       "visual-studio-code"
       "sublime-text"
+      # Local push-to-talk dictation into any focused text field. Pick the
+      # Cohere Transcribe 2 Nano model in its settings; weights download there.
+      "handy"
     ];
     # No `masApps` here on purpose. See AGENTS.md: mas cannot reach the App Store
     # session from the activation's sudo context, so brew bundle reads every App
