@@ -21,8 +21,8 @@ mechanical operation, an explicit ask for speed over verification,
 or confidence the ~95% stop rule already calls done.
 
 **A live human is a prerequisite.** In a non-interactive
-invocation - CI, a scheduled run, `claude -p`, an autonomous
-loop - decline in the first turn and exit: report the
+invocation - CI, a scheduled run, `claude -p`, `codex exec`, an
+autonomous loop - decline in the first turn and exit: report the
 underspecified ask as a blocker and stop there. An interview nobody
 is present to answer yields your own opinion dressed as theirs, and
 stalls the run while it does it.

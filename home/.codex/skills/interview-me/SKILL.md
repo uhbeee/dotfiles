@@ -16,12 +16,26 @@ does not override them, and only the user switches between them
 (Shift+Tab) - you cannot, and must not claim to. This skill is
 nothing but an interview and writes no files, so it belongs in Plan
 mode, where `request_user_input` is the preferred route for any
-question and codex itself biases toward asking over guessing: say you
-need Plan mode and wait before the first question. There each call
-carries one question rather than the three it allows, in the method's
-two-line shape - the question, and your guess at the answer beneath
-it - with the guess marked as the recommended option wherever the
-answer is a choice between concrete options.
+question and codex itself biases toward asking over guessing. There
+each call carries one question rather than the three it allows, in
+the method's two-line shape - the question, and your guess at the
+answer beneath it - with the guess marked as the recommended option
+wherever the answer is a choice between concrete options.
+
+Whether a live user is there is the method's first gate, and in codex
+the picker answers it. A headless run (`codex exec`) has no one to
+answer, so the synchronous `request_user_input` returns at once with
+an empty `answers` object; an interactive user's reply always carries
+an answer, even "None of the above", and Esc aborts the turn instead.
+`request_user_input_async` returns before anyone answers, so it tells
+you nothing here. Your first ask therefore goes through the
+synchronous `request_user_input`, in either mode: in Plan mode it is
+the first question; outside Plan mode it is one question, whether
+the user will switch to Plan mode for this interview, with switching
+as the recommended option. An empty `answers` object is the
+non-interactive case: decline and exit as the method says - your
+hypothesis and what the ask is missing, reported as the blocker - and
+ask nothing more. If they will switch, wait for it.
 
 If the user stays in Default mode, its rules apply instead: the
 picker is only for optional questions whose answer would materially
