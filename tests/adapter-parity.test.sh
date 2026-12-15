@@ -248,6 +248,7 @@ exemptions() {
   cat <<'EOF'
 *|codex|id:request_user_input|codex asks through its collaboration-mode picker; the claude adapters ask with their own question tool. PROTOCOL.md admits exactly this: CLI-specific how, not what.
 *|claude|camel:AskUserQuestion|the claude question tool, named only where it exists; codex's counterpart is request_user_input above.
+interview-me|codex|id:request_user_input_async|codex's headless check names the async picker only to rule it out (it returns before anyone answers); claude has no such tool and its harness reports a non-interactive run itself.
 EOF
 }
 
